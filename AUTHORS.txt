@@ -1,0 +1,15 @@
+standards_bank_extraction - Multi-descriptor level-1 spectral bank
+builder (MS1/MS2 across collision-energy windows, DAD-UV spectra,
+retention indices anchored by paraben injections) from Bruker .d
+acquisitions of pure commercial standards.
+
+Author:
+Stephane GREFF
+IMBE - Institut Mediterraneen de Biodiversite et d'Ecologie marine et continentale
+Aix-Marseille Universite, Marseille, France
+
+Development assisted by the Vibe AI assistant (Mistral AI),
+under the author's control.
+
+Funding: BEEMED project (ANSES PNR EST, grant BeeMed 22-EST-063).
+License: GPL-3.0 (see LICENSE).
