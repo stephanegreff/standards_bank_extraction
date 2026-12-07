@@ -52,5 +52,5 @@ the IMBE (Mediterranean Institute of Biodiversity and Ecology), MSN facility, Ma
 
 ## References
 
-- Script deposition: HAL hal-05875941.
+- Script deposition: HAL hal-05897572.
 - d2mz converter: HAL hal-05875902 / https://github.com/stephanegreff/d2mz
