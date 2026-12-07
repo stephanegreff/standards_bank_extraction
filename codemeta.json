@@ -1,0 +1,33 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "standards_bank_extraction",
+  "version": "2026-11-22ca",
+  "description": "Builds a multi-descriptor level-1 spectral reference bank from Bruker .d acquisitions of pure commercial standards: MS1 accurate masses per adduct, MS2 spectra extracted across stepped collision-energy windows, DAD-UV spectra with purity checks, and retention indices anchored within each analytical sequence by paraben injections. Outputs the searchable master bank, MGF spectral file and UV file used for the annotation of complex chromatograms.",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Stephane",
+      "familyName": "GREFF",
+      "affiliation": "IMBE, Aix-Marseille Universite, Marseille, France"
+    }
+  ],
+  "license": "https://spdx.org/licenses/GPL-3.0",
+  "codeRepository": "https://github.com/stephanegreff/standards_bank_extraction",
+  "programmingLanguage": "Python",
+  "keywords": [
+    "spectral library",
+    "reference standards",
+    "MS/MS",
+    "collision energy",
+    "retention index",
+    "UV-DAD",
+    "metabolomics",
+    "Bruker"
+  ],
+  "funder": {
+    "@type": "Organization",
+    "name": "ANSES - PNR EST (BeeMed 22-EST-063)"
+  },
+  "dateModified": "2026-11-22"
+}

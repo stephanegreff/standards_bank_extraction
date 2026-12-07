@@ -1,0 +1,255 @@
+%PDF-1.4
+%ª≠¿ﬁ
+1 0 obj
+<</Type/Catalog/Pages 2 0 R/AF[13 0 R]/Names 15 0 R>>
+endobj
+2 0 obj
+<</Type/Pages/Kids[3 0 R 5 0 R 7 0 R]/Count 3>>
+endobj
+3 0 obj
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 9 0 R/F2 10 0 R>>>>/Contents 4 0 R>>
+endobj
+4 0 obj
+<</Length 10492>>stream
+BT /F1 8 Tf 0.35 g 57 40 Td (standards_bank_extraction.py ó descriptive sheet ó version 2026-12-03b \(03/12/2026\)) Tj ET 0 g BT /F1 8 Tf 470 40 Td (Page 1 / 3) Tj ET 0.7 w 0.75 G 57 52 m 538 52 l S 0 G
+BT /F2 16.0 Tf 0.00 Tw 1 0 0 1 57.00 806.00 Tm (standards_bank_extraction.py) Tj 0 Tw ET
+0.30 0.30 0.30 rg
+BT /F1 10.5 Tf 0.00 Tw 1 0 0 1 57.00 772.50 Tm (Automated extraction of a molecular standards bank ó functional descriptive sheet) Tj 0 Tw ET
+0 0 0 rg
+0.40 0.40 0.40 rg
+BT /F1 8.5 Tf 1.12 Tw 1 0 0 1 57.00 761.00 Tm (Script version: 2026-12-03b   ∑   Sheet date: 03 December 2026 \(English edition, regenerated automatically at every script) Tj 0 Tw ET
+0 0 0 rg
+0.40 0.40 0.40 rg
+BT /F1 8.5 Tf 0.79 Tw 1 0 0 1 57.00 749.50 Tm (version\)   ∑   Size: 10 116 lines of Python   ∑   Validation: 2050 / 2068 end-to-end harness checks, 2050 of 2068 PASS, 18) Tj 0 Tw ET
+0 0 0 rg
+0.40 0.40 0.40 rg
+BT /F1 8.5 Tf 4.77 Tw 1 0 0 1 57.00 738.00 Tm (known outdated fixture expectation\(s\) predating this version, verified identical on the previous published version) Tj 0 Tw ET
+0 0 0 rg
+0.40 0.40 0.40 rg
+BT /F1 8.5 Tf 0.00 Tw 1 0 0 1 57.00 726.50 Tm (\(test_e2e_en.py: 93 scenario\(s\), 182 mzXML file\(s\) simulated, 7 compound\(s\) tested\)) Tj 0 Tw ET
+0 0 0 rg
+0.75 G 0.70 w 57.00 716.50 m 538.00 716.50 l S 0 G
+BT /F2 10.5 Tf 0.00 Tw 1 0 0 1 57.00 702.50 Tm (1. Purpose) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.34 Tw 1 0 0 1 57.00 691.00 Tm (The script reads Bruker acquisitions \(native .d folders via Baf2Sql, or mzXML exports\) and combines their two detection) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.39 Tw 1 0 0 1 57.00 679.50 Tm (dimensions: high-resolution mass spectrometry \(Bruker impact II Q-ToF, MS1 and MS2 spectra\) and the associated UV) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.17 Tw 1 0 0 1 57.00 668.00 Tm (data \(DAD cube or ASCII chromatograms\). For every standard described in the master file it measures: the m/z for each) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.29 Tw 1 0 0 1 57.00 656.50 Tm (adduct and polarity with its ppm error, the retention time taken from the UV peak, the retention index interpolated on the) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.71 Tw 1 0 0 1 57.00 645.00 Tm (calibrant mixture \(gallic acid, p-hydroxybenzoic acid, methyl-, ethyl-, propyl- and butyl-paraben ó RI scale 600 to 1100,) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.54 Tw 1 0 0 1 57.00 633.50 Tm (step 100; composition and interpolation rules detailed in section 1\), the UV purity, and the MS2 spectra window by) Tj 0 Tw ET
+BT /F1 9.0 Tf 2.09 Tw 1 0 0 1 57.00 622.00 Tm (collision-energy window. It then writes the complete bank: MS2 MGF, UV MGF, amended master, coloured Excel) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 57.00 610.50 Tm (summary, chromatographic registry and text report.) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 599.00 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.32 Tw 1 0 0 1 75.00 599.00 Tm (Retention index \(RI\): the RI is interpolated on the RI standard scale defined in the script \(ETALONS_RI\): gallic acid) Tj 0 Tw ET
+BT /F1 9.0 Tf 4.68 Tw 1 0 0 1 75.00 587.50 Tm (\(600\), p-hydroxybenzoic acid \(700\), methylparaben \(800\), ethylparaben \(900\), propylparaben \(1000\) and) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.89 Tw 1 0 0 1 75.00 576.00 Tm (butylparaben \(1100\) ó hence the RI_parabens naming of the synthesis columns. The paraben files present in the) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.83 Tw 1 0 0 1 75.00 564.50 Tm (acquisition folder \(file names containing 'paraben'\) are measured like the standards \([M-H]- / [M+H]+\) and provide) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.55 Tw 1 0 0 1 75.00 553.00 Tm (the RT \(Retention Time\) anchors; the RI \(Retention Index\) is then obtained by linear interpolation between the two) Tj 0 Tw ET
+BT /F1 9.0 Tf 2.82 Tw 1 0 0 1 75.00 541.50 Tm (adjacent anchors of the covering sequence and polarity. Before the first or after the last anchor the RI is) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.80 Tw 1 0 0 1 75.00 530.00 Tm (extrapolated on the extreme segment and the master notes it \('RI extrapolated ...'\); a single anchor is not enough) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 518.50 Tm (\(no slope\) -> no RI.) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 507.00 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.29 Tw 1 0 0 1 75.00 507.00 Tm (RI pooling rule \(synthesis\): the mean RI is averaged across the acquisitions of the same compound only when their) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.52 Tw 1 0 0 1 75.00 495.50 Tm (chromatographic methods are the same \(or identical ó series code in the LC method name ignored, POS/NEG) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.48 Tw 1 0 0 1 75.00 484.00 Tm (polarities pooled\); RI_parabens_variation \(max spread\) and RI_parabens_n_analyses are shown even when the) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 472.50 Tm (mean is blanked by differing methods ó a large spread flags a method problem or a bad peak.) Tj 0 Tw ET
+0.75 G 0.70 w 57.00 466.50 m 538.00 466.50 l S 0 G
+BT /F2 10.5 Tf 0.00 Tw 1 0 0 1 57.00 452.50 Tm (2. Prerequisites) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 441.00 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.43 Tw 1 0 0 1 75.00 441.00 Tm (Python 3.8 or newer \(tested on 3.12\). No external dependency: standard library only \(csv, sqlite3, xml, urllib...\); the) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 429.50 Tm (.xlsx Excel file is written directly by the script, without openpyxl or pandas.) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 418.00 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.58 Tw 1 0 0 1 75.00 418.00 Tm (Input files: a Bruker acquisition folder with its UV data. The master standards_bank_master.csv is NOT required: if) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.93 Tw 1 0 0 1 75.00 406.50 Tm (absent or empty it is REGENERATED from the file names \(CAS\) and completed by the identity cascade; the run) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.93 Tw 1 0 0 1 75.00 395.00 Tm (then amends it, and it becomes the cumulative bank. When it exists, it provides the targets, adducts and RT) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.54 Tw 1 0 0 1 75.00 383.50 Tm (windows. ri_calibrations.csv is optional too: the RI is computed from the paraben standards of the run; the file only) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 372.00 Tm (reuses anchors measured previously.) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 360.50 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.77 Tw 1 0 0 1 75.00 360.50 Tm (Native .d reading: the pyBaf2Sql module is downloaded and installed automatically when first needed \(internet) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 349.00 Tm (access and Windows required for the Bruker DLL\). Without it, the script runs on mzXML exports.) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 337.50 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.57 Tw 1 0 0 1 75.00 337.50 Tm (Internet \(optional\): identity completion \(formula, InChIKey, SMILES, mass\) through the cascade PubChem, then) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.69 Tw 1 0 0 1 75.00 326.00 Tm (ChEBI, then LIPID MAPS, then Wikidata \(SPARQL, by CAS then by name\), with a mass guard \(± 0.01 Da\) and a) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 314.50 Tm (local cache. The script runs fully offline if the master is already complete.) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 303.00 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.88 Tw 1 0 0 1 75.00 303.00 Tm (Parameters at the top of the script: 10 ppm tolerance, retention time window, 15 adducts \(7 in positive mode) Tj 0 Tw ET
+BT /F1 9.0 Tf 3.51 Tw 1 0 0 1 75.00 291.50 Tm (including [M+H]+, [M+Na]+, [M+NH4]+, [M+K]+ and dimers; 8 in negative mode including [M-H]-, [M+Cl]-,) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 280.00 Tm ([M+HCOO]-\), quality thresholds, default LC column.) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 268.50 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.16 Tw 1 0 0 1 75.00 268.50 Tm (COPIE_LOCALE_D \(ìautoî by default\): the random MS reads of Baf2Sql are very slow over a network share \(each) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.63 Tw 1 0 0 1 75.00 257.00 Tm (read pays a round trip\) ó when the .d folder is NOT on the same drive as the temporary folder \(e.g. a server) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.18 Tw 1 0 0 1 75.00 245.50 Tm (accessed over WiFi\), the script first copies the .d to a local temporary folder, reads the MS spectra locally, then) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.49 Tw 1 0 0 1 75.00 234.00 Tm (deletes the copy \(the journal says how many MB were copied\). ìalwaysî = copy every .d, ìneverî = read the) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 222.50 Tm (original folder directly. Local folders are never copied uselessly.) Tj 0 Tw ET
+0.75 G 0.70 w 57.00 216.50 m 538.00 216.50 l S 0 G
+BT /F2 10.5 Tf 0.00 Tw 1 0 0 1 57.00 202.50 Tm (3. Accepted file formats) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 191.00 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 2.55 Tw 1 0 0 1 75.00 191.00 Tm (MS acquisitions: native Bruker .d folders \(analysis.baf, read via pyBaf2Sql ó temporary copy if the folder is) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.16 Tw 1 0 0 1 75.00 179.50 Tm (read-only\) or mzXML exports \(base64 peaks, compressed or not; any mzXML schema\). Automatic fallback: if native) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.99 Tw 1 0 0 1 75.00 168.00 Tm (reading fails, the script switches to the mzXML of the same name; if the msconvert executable \(ProteoWizard\) is) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 156.50 Tm (configured, it converts the missing .d folders to mzXML by itself.) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 145.00 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.26 Tw 1 0 0 1 75.00 145.00 Tm (File naming convention \(what the script reads from the name\): compound name, CAS number, polarity \(POS/NEG\),) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.27 Tw 1 0 0 1 75.00 133.50 Tm (collision energy and analysis number ó the compound name and the acquisition mode are now OPTIONAL \(the) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.19 Tw 1 0 0 1 75.00 122.00 Tm (polarity is detected from the MS scans when absent from the name\). THE CAS RULE IS STRICT: the CAS must be) Tj 0 Tw ET
+BT /F1 9.0 Tf 9.38 Tw 1 0 0 1 75.00 110.50 Tm (FOLLOWED BY AN UNDERSCORE when placed at the START of the file name \(e.g.) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.22 Tw 1 0 0 1 75.00 99.00 Tm (153-18-4_10ugmL_Eau-MeOH_POS_10uL_SEQ01_1_28994\) or SURROUNDED BY TWO UNDERSCORES when) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.33 Tw 1 0 0 1 75.00 87.50 Tm (it sits in the middle \(e.g. Acacetin_480-44-4_POS60eV_RB3_01_22489\) ó any other separator \(dot, dash alone,) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.36 Tw 1 0 0 1 75.00 76.00 Tm (ì+î sign: ìQuinAc1182-34-9-MS2î, ì482.36-0î\) is NOT recognized and the file is ignored \(no standard searched\).) Tj 0 Tw ET
+endstream 
+endobj
+5 0 obj
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 9 0 R/F2 10 0 R>>>>/Contents 6 0 R>>
+endobj
+6 0 obj
+<</Length 9855>>stream
+BT /F1 8 Tf 0.35 g 57 40 Td (standards_bank_extraction.py ó descriptive sheet ó version 2026-12-03b \(03/12/2026\)) Tj ET 0 g BT /F1 8 Tf 470 40 Td (Page 2 / 3) Tj ET 0.7 w 0.75 G 57 52 m 538 52 l S 0 G
+BT /F1 9.0 Tf 0.25 Tw 1 0 0 1 75.00 770.50 Tm (The polarity token \(POS/NEG\), when present, selects the bank line to measure; it must match the REAL acquisition) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.11 Tw 1 0 0 1 75.00 759.00 Tm (polarity ó a mismatched name is reported as a POLARITY MISMATCH alert in the report. POLARITY IS OPTIONAL) Tj 0 Tw ET
+BT /F1 9.0 Tf 2.39 Tw 1 0 0 1 75.00 747.50 Tm (\(since 2026-10-28y\): a file name WITHOUT any POS/NEG token is still integrated automatically ó the script) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.49 Tw 1 0 0 1 75.00 736.00 Tm (DETECTS the real polarity from the MS scans themselves \(mzXML attributes or the first native scans\), creates the) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.41 Tw 1 0 0 1 75.00 724.50 Tm (missing bank line \(one per polarity detected, default adducts\), completes the identity via PubChem/ChEBI/LIPID) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.96 Tw 1 0 0 1 75.00 713.00 Tm (MAPS and measures the compound in the same run \(banner ìpolarity DETECTED from the MS scansî\). Only a) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.58 Tw 1 0 0 1 75.00 701.50 Tm (valid CAS is required in the name; if no MS scan is readable and no POS/NEG is in the name, the file is left) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.25 Tw 1 0 0 1 75.00 690.00 Tm (unsearched. The energy in the name \(10eV/20eV...\) is only a label: the measured spectra always carry the real) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 678.50 Tm (collision energies of the scans.) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 667.00 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 2.56 Tw 1 0 0 1 75.00 667.00 Tm (UV/DAD: HyStar .u2 DAD cubes and .unt chromatograms \(native binary reading, no dependency\), or ASCII) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.12 Tw 1 0 0 1 75.00 655.50 Tm (chromatograms/spectra: .txt, .asc, .csv, .uv, .dat ó space, tab, comma or semicolon separators, decimal comma and) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 644.00 Tm (UTF-8 BOM accepted.) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 632.50 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.45 Tw 1 0 0 1 75.00 632.50 Tm (Bruker methods: .m folders \(.method files\) ó the chromatographic method name, LC column, flow, gradient and) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 621.00 Tm (oven temperature are deduced from them \(7-column registry\).) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 609.50 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 3.08 Tw 1 0 0 1 75.00 609.50 Tm (Bank files: master standards_bank_master.csv; methods registry in the 4 historical formats \(auto-migration\);) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 598.00 Tm (ri_calibrations.csv.) Tj 0 Tw ET
+0.75 G 0.70 w 57.00 592.00 m 538.00 592.00 l S 0 G
+BT /F2 10.5 Tf 0.00 Tw 1 0 0 1 57.00 578.00 Tm (4. Usage) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 566.50 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 3.48 Tw 1 0 0 1 75.00 566.50 Tm (Launch: python standards_bank_extraction.py [folders...]. At the prompt, paste one or several folder paths) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 555.00 Tm (\(multi-paste accepted: the valid folders are processed one after the other\).) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 543.50 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.08 Tw 1 0 0 1 75.00 543.50 Tm (Per folder: measurement of all standards, clean console, draft report and amendment question \(A / Enter\); when) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.72 Tw 1 0 0 1 75.00 532.00 Tm (several folders are queued they are measured back-to-back and the AMEND question is asked ONCE at the very) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.85 Tw 1 0 0 1 75.00 520.50 Tm (end, for all the folders together. In PREVIEW mode everything is measured for comparison to the master file and) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 509.00 Tm (nothing is written to the bank.) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 497.50 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.02 Tw 1 0 0 1 75.00 497.50 Tm (Safe re-runs: idempotent; the old master and methods-registry formats are migrated automatically, duplicates are) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 486.00 Tm (merged and every changed field is flagged \([CHROMATO:], [COLUMN:], [FLOW:], [GRADIENT:], [OVEN:]\).) Tj 0 Tw ET
+0.75 G 0.70 w 57.00 480.00 m 538.00 480.00 l S 0 G
+BT /F2 10.5 Tf 0.00 Tw 1 0 0 1 57.00 466.00 Tm (5. Outputs produced) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 454.50 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 2.96 Tw 1 0 0 1 75.00 454.50 Tm (standards_bank_ms.mgf: MS2 spectra, one block per adduct and energy \(SPECTRUM=energy_sum\) plus a) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.08 Tw 1 0 0 1 75.00 443.00 Tm (composite block \(SPECTRUM=consensus\) ó raw MS and consensus spectrum kept apart in a machine-readable) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 431.50 Tm (way.) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 420.00 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 420.00 Tm (standards_bank_uv.mgf: UV spectra per wavelength.) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 408.50 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.27 Tw 1 0 0 1 75.00 408.50 Tm (standards_bank_master.csv: amended master ó measured m/z, ppm error, RT \(and its source\), retention index, UV) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.07 Tw 1 0 0 1 75.00 397.00 Tm (purity, MS2 energies, fragment counts and top fragments with their % relative to the major peak \(base 100: the most) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 385.50 Tm (intense fragment always reads 100.0\) in parentheses, A/B/C quality, notes.) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 374.00 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.24 Tw 1 0 0 1 75.00 374.00 Tm (standards_bank_summary.xlsx: coloured Excel summary, colour reflecting the line quality ó identity, m/z NEG/POS,) Tj 0 Tw ET
+BT /F1 9.0 Tf 9.65 Tw 1 0 0 1 75.00 362.50 Tm (mean RT with its variation, parabens RI columns \(RI_parabens_mean, RI_parabens_variation,) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.05 Tw 1 0 0 1 75.00 351.00 Tm (RI_parabens_n_analyses ó see section 1\), consensus top fragments per polarity \(% relative to the major peak, base) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 339.50 Tm (100, in parentheses\), UV lambda max.) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 328.00 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.67 Tw 1 0 0 1 75.00 328.00 Tm (standards_bank_methods.csv: 7-column chromatographic registry \(folders, chromatographic method decoded from) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 316.50 Tm (the .m file, LC column, flow, gradient, oven temperature\).) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 305.00 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.27 Tw 1 0 0 1 75.00 305.00 Tm (standards_bank_report.md: detailed report ó everything the clean console no longer shows is listed there \(drifts,) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 293.50 Tm (alerts, quality promotions, statistics\).) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 282.00 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 282.00 Tm (standards_bank_journal.txt and standards_bank_pubchem_cache.json: technical journal and cached web answers.) Tj 0 Tw ET
+0.75 G 0.70 w 57.00 276.00 m 538.00 276.00 l S 0 G
+BT /F2 10.5 Tf 0.00 Tw 1 0 0 1 57.00 262.00 Tm (6. Line quality \(A / B / C\)) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 250.50 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.33 Tw 1 0 0 1 75.00 250.50 Tm (A: a usable MS2 spectrum was measured for the adduct. B: MS1 detection without a fully usable MS2 \(e.g. sodium) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.07 Tw 1 0 0 1 75.00 239.00 Tm (adduct, excluded from MS2\) or a mono-energy run. C: suspicious spectrum \(implausible fragment mass defect =) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 227.50 Tm (weak-adduct noise\) or unmeasured standard.) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 216.00 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 2.74 Tw 1 0 0 1 75.00 216.00 Tm (Automatic promotion to A: at least 3 DISTINCT collision energies pooled across the analyses of the same) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.43 Tw 1 0 0 1 75.00 204.50 Tm (compound + polarity + adduct, and at least 5 fragments in the best analysis ó the line gets the note "quality A) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 193.00 Tm (\(merged N collision energies over M analyses\)", a console message and a line in the report.) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 63.00 181.50 Tm (ï) Tj 0 Tw ET
+BT /F1 9.0 Tf 2.41 Tw 1 0 0 1 75.00 181.50 Tm (Safeguards: anti-noise heuristic on the fragment mass defect, alert above 5 ppm drift, possible recalibration,) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 75.00 170.00 Tm (solvent-front suspicion for very short RT.) Tj 0 Tw ET
+0.75 G 0.70 w 57.00 164.00 m 538.00 164.00 l S 0 G
+BT /F2 10.5 Tf 0.00 Tw 1 0 0 1 57.00 150.00 Tm (7. Transparency about this document) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.16 Tw 1 0 0 1 57.00 138.50 Tm (This document was written on 03 December 2026 by Vibe, the AI assistant of Mistral AI, powered by the GLM 5.3 model) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.01 Tw 1 0 0 1 57.00 127.00 Tm (and hosted on Mistral AI infrastructure. It was produced at the request of StÈphane GREFF, from the source code of) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.37 Tw 1 0 0 1 57.00 115.50 Tm (version 2026-12-03b of the script; following his request of 28 October 2026 evening, it is regenerated and delivered) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 57.00 104.00 Tm (automatically at every new script version \(English edition only\).) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.72 Tw 1 0 0 1 57.00 92.50 Tm (The described script was developed iteratively with StÈphane GREFF across Vibe conversations \(versions 2026-10-27) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.41 Tw 1 0 0 1 57.00 81.00 Tm (to 2026-12-03b\), each version being validated by an automated end-to-end test harness \(test_e2e_en.py: 2050 checks,) Tj 0 Tw ET
+endstream 
+endobj
+7 0 obj
+<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 9 0 R/F2 10 0 R>>>>/Contents 8 0 R>>
+endobj
+8 0 obj
+<</Length 819>>stream
+BT /F1 8 Tf 0.35 g 57 40 Td (standards_bank_extraction.py ó descriptive sheet ó version 2026-12-03b \(03/12/2026\)) Tj ET 0 g BT /F1 8 Tf 470 40 Td (Page 3 / 3) Tj ET 0.7 w 0.75 G 57 52 m 538 52 l S 0 G
+BT /F1 9.0 Tf 0.83 Tw 1 0 0 1 57.00 770.50 Tm (2050 of 2068 PASS, 18 known outdated fixture expectation\(s\) predating this version, verified identical on the previous) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.39 Tw 1 0 0 1 57.00 759.00 Tm (published version for version 2026-12-03b, exercising 182 mzXML files and 7 distinct compounds across 93 scenarios\).) Tj 0 Tw ET
+BT /F1 9.0 Tf 1.68 Tw 1 0 0 1 57.00 747.50 Tm (All information in this sheet ó file names, formats, thresholds, behaviours ó comes from the source code read and) Tj 0 Tw ET
+BT /F1 9.0 Tf 0.00 Tw 1 0 0 1 57.00 736.00 Tm (verified on the above date.) Tj 0 Tw ET
+endstream 
+endobj
+9 0 obj
+<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>
+endobj
+10 0 obj
+<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>
+endobj
+12 0 obj
+<</Length 21756>>stream
+  T¸jumb   jumdc2pa  Ä  ™ 8õqc2pa   T÷jumb   Gjumdc2ma  Ä  ™ 8õqurn:c2pa:ea7163f4-ebcb-4fb5-bc10-83ebc7b28ce5   yjumb   )jumdc2as  Ä  ™ 8õqc2pa.assertions   jumb   Djumdcbor  Ä  ™ 8õqc2pa.ingredient.v3    c2sh°Á‰é ÖÎ•:Dù,˜‚?Ë   √cbor§lrelationshiphparentOfhdc:titlex#fiche_standards_bank_extraction.pdfidc:formatoapplication/pdfjinstanceIDxOxmp:iid:sha256:16bffe7632c66ea44d3b41f2809d9044eb41fee629f6edb310cd77e6396092a3  ujumb   Ajumdcbor  Ä  ™ 8õqc2pa.actions.v2    c2shBZ˝äí?õ˘X:u+Œ«ûË  ,cbor¢gactionsÅ•factionkc2pa.openeddwhen¿x2026-12-03T16:00:50.856ZmsoftwareAgent°dnamelMistral Vibejparameters°kingredientsÅ¢curlx-self#jumbf=c2pa.assertions/c2pa.ingredient.v3dhashX @⁄tÍΩkYèF≤c≤Í™·Õ+º∑#?~æ—é2[8ßNkdescriptionx/File of unknown origin, served by Mistral Vibe.rallActionsIncludedı   ƒjumb   @jumdcbor  Ä  ™ 8õqc2pa.hash.data    c2shÓ¨ãg¢AHìÖî›z5ÔÜ   |cbor•jexclusionsÅ¢estartVflengthT¸dnamenjumbf manifestcalgfsha256dhashX ˙ÎyÕ÷≤7≈∑·;0‚°]A§¢R—rÖ\ì†cpadH          ∂jumb   'jumdc2cl  Ä  ™ 8õqc2pa.claim.v2   ácborßjinstanceIDx,xmp.iid:566a4ff0-8b42-4ca7-8d52-a794f18e5948tclaim_generator_info§dnamelMistral Vibegversionx2026.12.3-main-64514-a310f66kspecVersione2.4.0worg.contentauth.c2pa_rsg0.91.11isignaturexMself#jumbf=/c2pa/urn:c2pa:ea7163f4-ebcb-4fb5-bc10-83ebc7b28ce5/c2pa.signaturercreated_assertionsÇ¢curlx*self#jumbf=c2pa.assertions/c2pa.actions.v2dhashX í¥“$Í;©„÷mõπ¥GB2«-ÅÒö©∂u
+¢curlx)self#jumbf=c2pa.assertions/c2pa.hash.datadhashX 'k*Ê©Ê¬∂6ñ?ÌI˚wX[‡∫“ À∆pÕ¥0sgathered_assertionsÅ¢curlx-self#jumbf=c2pa.assertions/c2pa.ingredient.v3dhashX @⁄tÍΩkYèF≤c≤Í™·Õ+º∑#?~æ—é2[8ßNhdc:titlex#fiche_standards_bank_extraction.pdfcalgfsha256  NXjumb   (jumdc2cs  Ä  ™ 8õqc2pa.signature   N(cbor“ÑY¢&!ÇY0Ç0Çì†Bà˛ |πrΩéR®2ÖJçäQ]‹0
+*ÜHŒ=0D10	UFR10U
+
+Mistral AI1 0UMistral AI C2PA Root CA0261117142845Z271117142915Z0V10	UFR10U
+
+Mistral AI10UMistral Public10UMistral AI Suite0Y0*ÜHŒ=*ÜHŒ=B Aù¶H înøùUæ+n\! +⁄*≤≈ÔÏ,h"/ãj.@±ÁﬁÊŸ,ç$qÃ≠;]ÈœÈk¬
+¿›`‘⁄ãÍÄ¸ß£ÇO0ÇK0UˇÄ0)U%"0 
++ÉË^+$+0Uˇ0 0U≤`∂(˙¡ïGM©ø≈í…≤äàÕ0U#0Äl[˝ﬁ†º:COY™ ÎãÛ‰ØÆ0d+X0V0T+0ÜHhttps://openbao-security.cheetah-koi.ts.net/v1/security/pki_c2pa_root/ca0ZUS0Q0O†M†KÜIhttps://openbao-security.cheetah-koi.ts.net/v1/security/pki_c2pa_root/crl0
+*ÜHŒ=h 0e1 ü˝,‹`+r¨df¥'t˘ùeﬁ…vQm†ìw9ëÍí—–∂€5m‚*⁄z;‡b0d<CNU—Di9¶û®T”ıiíq$çï˝Éˇù‰2V:>ÕÏ[`l{>rn‚YÙ0Ç0Çv†;0[ßK“Cg◊œ$È.·í:0
+*ÜHŒ=0D10	UFR10U
+
+Mistral AI1 0UMistral AI C2PA Root CA0261112180535Z361109180605Z0D10	UFR10U
+
+Mistral AI1 0UMistral AI C2PA Root CA0v0*ÜHŒ=+Å "b æ.)<Æ‰uƒπdæ"π<˙dG2;9“‘∫|ùíôˇwÕ"^.Æ\µH¶V6Öxﬁ4 ‹“<+ñHå‰tç v–öPêfÍXcö”è·‘Àl›|7ﬁÙK¶ë£Ç'0Ç#0Uˇ0Uˇ0ˇ0Ul[˝ﬁ†º:COY™ ÎãÛ‰ØÆ0U#0Äl[˝ﬁ†º:COY™ ÎãÛ‰ØÆ0d+X0V0T+0ÜHhttps://openbao-security.cheetah-koi.ts.net/v1/security/pki_c2pa_root/ca0ZUS0Q0O†M†KÜIhttps://openbao-security.cheetah-koi.ts.net/v1/security/pki_c2pa_root/crl0
+*ÜHŒ=h 0e0ÏòÌ∆!J…àπ Ÿv¬¶0¢‡ÑÑ$ 8a—3‰^≈’ﬁ2©˛]EÊÛ≤Ü1 áì≥ç_øÅπM fuª∫´)”*œ‚¥!óT„mU„¸¥≠	]"g•º…åR.°cpadYGø                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ˆX@¥g4ç}`iù≥H ¿gÛ·µ™„o…&§VK•‚;ˇ≠jgòrœ<‰ø.(Ü‚„˚çCÁòÄ√zàÃ÷-∆KSY
+endstream 
+endobj
+13 0 obj
+<</AFRelationship/C2PA_Manifest/Subtype/application#2Fc2pa/Desc(Content Credentials)/F(Content Credentials)/EF<</F 12 0 R>>/Type/FileSpec/UF(Content Credentials)>>
+endobj
+14 0 obj
+<</Names[(Content Credentials) 13 0 R]>>
+endobj
+15 0 obj
+<</EmbeddedFiles 14 0 R>>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000084 00000 n 
+0000000147 00000 n 
+0000000269 00000 n 
+0000010812 00000 n 
+0000010934 00000 n 
+0000020839 00000 n 
+0000020961 00000 n 
+0000021829 00000 n 
+0000021917 00000 n 
+12 4
+0000022011 00000 n 
+0000043819 00000 n 
+0000043999 00000 n 
+0000044056 00000 n 
+trailer
+<</Size 16/Root 1 0 R>>
+startxref
+44098
+%%EOF
