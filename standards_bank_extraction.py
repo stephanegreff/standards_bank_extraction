@@ -456,7 +456,7 @@ HISTORIQUE_MAX_VERSIONS = 20
 # -5.13 ppm used to flag the WHOLE sambubioside in the O choice,
 # drowning a [M-H]- at +1 ppm). Excluded lines are listed in the
 # report (Global checks) for traceability.
-VERSION_SCRIPT = "2026-12-03b"
+VERSION_SCRIPT = "2026-12-09i"
 
 # 2026-11-25c: session registry of the lines excluded at the ppm
 # threshold (never written); ecrire_rapport filters it per folder.
@@ -2499,7 +2499,22 @@ def mauvais_mode_zone(pics_calibrant, refs_cal, pol, fichier=None):
     n_autre = len(appairer_clusters(pics_calibrant,
                                     refs_cal.get(autre, [])))
     if not (n_autre >= RECALIBRER_MIN_CLUSTERS
-            and n_autre > n_propre):
+            and n_autre > n_propre
+            and n_propre < RECALIBRER_MIN_CLUSTERS):
+        # [2026-12-09g] a WRONG MODE verdict now also requires the
+        # OWN-mode references to have FAILED (< RECALIBRER_MIN_CLUSTERS
+        # matches). Real case fixed: Prunus AE5/AE6 POS pollens,
+        # calibrant sodium formate/acetate: the calibrant zone matched
+        # 28-29 of the 29 POS references (own mode healthy) but the
+        # dense early-matrix peaks also let all 43 NEG references find
+        # a match at 50 ppm; the NEG list is simply LONGER (43 refs
+        # vs 29), so the raw-count comparison n_autre > n_propre
+        # fired ~380 false WRONG MODE verdicts and left those files
+        # uncorrected. A zone whose own-mode references match is in
+        # its own mode by definition. The original true positive
+        # (kaempferol-3-O-rutinoside NEG GD7 29036, POS-mode
+        # calibration applied to a NEG acquisition) is still caught:
+        # there the own-mode match count collapses.
         return False
     msg = ('  auto recalibration [%s]: calibrant zone in the WRONG '
            'MODE in %s -> %d cluster(s) match the %s references '
@@ -5221,6 +5236,46 @@ def fmt(mz):
     return ("%." + str(MASSES_DECIMALES) + "f") % mz
 
 
+def filtrer_ancrages_monotones(entrees):
+    """[2026-12-08d] RI anchors must follow the ELUTION ORDER of the
+    RI convention (RT AND RI both increasing). Real case 240219:
+    the acide gallique is MISSING in an old acquisition -> its XIC
+    matched a false peak AFTER p-hydroxybenzoique -> the RI scale
+    became non-monotonic (700 then 600) and every interpolated RI
+    between the two was silently corrupted (Isolated A 8.33 min
+    got RI 608, BELOW B at 7.28 min). The LONGEST INCREASING
+    subsequence of (RT, RI) is kept; the OFFENDING anchors are
+    DROPPED with a console warning (false match or missing
+    standard in this acquisition)."""
+    entrees = sorted(entrees)
+    n = len(entrees)
+    if n < 2:
+        return list(entrees)
+    meilleur = [1] * n
+    pred = [-1] * n
+    for i in range(n):
+        for j in range(i):
+            if (entrees[j][1] < entrees[i][1]
+                    and meilleur[j] + 1 > meilleur[i]):
+                meilleur[i] = meilleur[j] + 1
+                pred[i] = j
+    k = max(range(n), key=lambda i: meilleur[i])
+    gardes = set()
+    while k != -1:
+        gardes.add(k)
+        k = pred[k]
+    gardes_liste = [entrees[i] for i in sorted(gardes)]
+    for t, ri in entrees:
+        if (t, ri) not in gardes_liste:
+            nom = next((nom for nom, _m, ri_ref in ETALONS_RI
+                        if abs(ri_ref - ri) < 1e-6), "?")
+            print('  ! RI anchor DROPPED (non-monotonic): %s at %.2f '
+                  'min breaks the RT/RI elution order -> false match'
+                  ' or missing standard in this acquisition (the RI'
+                  ' scale stays monotonic)' % (nom, t))
+    return gardes_liste
+
+
 def extraire_parabens(fichiers_paraben, ri_table, avancement=None):
     table_ri = {}
     divergences = {}
@@ -5288,6 +5343,7 @@ def extraire_parabens(fichiers_paraben, ri_table, avancement=None):
                 if "tr_min" in r:
                     entrees.append((r["tr_min"], float(ri)))
             if entrees:
+                entrees = filtrer_ancrages_monotones(entrees)
                 entrees.sort()
                 table_ri.setdefault((seq, pol), []).extend(entrees)
             if avancement:
@@ -6387,8 +6443,15 @@ def injection_propre(row):
     fb = (row.get(COL["raw_file"]) or "").strip()
     if not cas or not fb:
         return False
-    return (fb.startswith(cas + "_") or fb.startswith(cas + "-")
-            or ("_" + cas + "_") in fb)
+    # [2026-12-09g] the CAS is now accepted ANYWHERE in the file
+    # name: HighEnergyCollision files start with the compound NAME
+    # (e.g. IsorhamnGalac_55033-90-4_POS_...), which the old strict
+    # startswith/underscore rule rejected, making every HE row fall
+    # back to the fiables pool and contaminating the RT/RI means
+    # with detections of the compound in OTHER compounds' files
+    # (in-source fragments). The file-name CAS PARSING rule
+    # (section 3 of the sheet) is unchanged.
+    return cas in fb
 
 
 def ameliorer_qualite_energies(lignes):
@@ -6598,11 +6661,23 @@ def ecrire_synthese(lignes):
                                "txt": txt_m}
             return cle_m
 
+        # [2026-12-09g] ONE STAT PER INJECTION: the RT is UV-anchored
+        # and every adduct row of a group is constrained onto the
+        # same UV apex, so counting one row per (file x adduct)
+        # measured the same UV peak several times (n_analyses up to
+        # 6x the number of real injections). Each raw file now
+        # contributes at most ONE RT and ONE RI to the statistics.
+        vus_stats = set()
         for r in mes:
             v_tr = _f(r.get(COL["tr_min"]) or "")
             v_ri = _f(r.get(COL["ri"]) or "")
             if v_tr is None and v_ri is None:
                 continue
+            cle_fich = (r.get(COL["raw_file"]) or "").strip()
+            if cle_fich:
+                if cle_fich in vus_stats:
+                    continue
+                vus_stats.add(cle_fich)
             mth_txt = (r.get(COL['method']) or "").strip()
             g = groupe_famille(
                 cle_famille_methode("", "", "", "", "", mth_txt),
@@ -8203,6 +8278,359 @@ def _cibles_de_ligne(row):
             "row": row,
         })
     return res
+
+
+
+# 2026-12-08a: TARGETS RT/RI SCAN MODE (« scan de cibles », demande de
+# Stéphane : retrouver les composés ISOLÉS A/B dans TOUTES les
+# acquisitions de la campagne, y compris les MÉLANGES COMPLEXES
+# - extraits et fractions de pollens). READ-ONLY : la banque
+# (master/MGF/xlsx/registry) n'est NI lue NI écrite ; seule la
+# table de sortie targets_rt_ri_scan.csv est écrite DANS LE DOSSIER
+# DE DONNÉES. Activation : --scan sur la ligne de commande ou
+# SCAN_TARGETS_MODE = True (double-clic).
+SCAN_TARGETS_MODE = False
+SCAN_CSV          = "targets_rt_ri_scan.csv"
+SCAN_ADDUITS      = ("[M+H]+", "[M-H]-")
+SCAN_POLARITES    = {"[M+H]+": "POS", "[M-H]-": "NEG"}
+# cible = (nom, masse_monoisotopique, RT attendu min, lambda_max
+# attendu) - Isolated A/B validés par Stéphane (UV 07/12/2026) :
+SCAN_CIBLES = [
+    ("Isolated A", 478.111126, 8.30, "218;270;327sh"),
+    ("Isolated B", 640.163950, 7.30, "217;270;327"),
+]
+
+
+def _fichiers_scan(dossier):
+    """[2026-12-08c] Every scannable data file of a folder:
+    native .d (trouver_dossiers_baf) + mzXML/mzML globs.
+    [2026-12-08c] BUGFIX of the real pilot run: trouver_dossiers_baf
+    returns a DICT {name: path} - list(dict) gave the KEYS (folder
+    names WITHOUT the .d, FileNotFoundError) instead of the .d PATHS."""
+    fichiers = list(trouver_dossiers_baf(dossier).values())
+    for motif in ("*.mzXML", "*.mzxml", "*.mzML", "*.mzml"):
+        fichiers.extend(glob.glob(os.path.join(dossier, motif)))
+    return sorted(set(fichiers))
+
+
+def _scan_lambda_max(traces_uv, cube, offset_uv, t_uv):
+    """[2026-12-08a] Measured lambda_max at a UV apex: DAD cube
+    first (real spectrum), chrom pseudo-spectrum as a fallback
+    (INFORMATIONAL in scan mode - the pseudo-spectrum is never
+    banked, but here nothing is banked). '' if no spectrum."""
+    if t_uv is None:
+        return ""
+    pts = None
+    if cube and traces_uv:
+        con, sid, lams = cube
+        lam_ref = max(traces_uv,
+                      key=lambda l: max(a for _, a in traces_uv[l]))
+        pts = spectre_uv_dad(con, sid, lams, traces_uv[lam_ref],
+                             t_uv, offset_uv)
+    if not pts and traces_uv:
+        pts = spectre_uv_chrom(traces_uv, t_uv, offset_uv)
+    if not pts:
+        return ""
+    maxima, _norm = analyser_uv(pts)
+    if not maxima:
+        return ""
+    return ";".join("%dsh" % round(l) if sh else "%d" % round(l)
+                    for l, _a, sh in maxima[:TOP_FRAGMENTS])
+
+
+def scan_cibles(dossier=None):
+    """[2026-12-08a] TARGETS RT/RI SCAN - read-only run: each data
+    file of the folder (standard OR complex mixture) is scanned
+    for the SCAN_CIBLES targets ([M+H]+ and [M-H]- only), MS1
+    ONLY (no MS2 decoding: the RT is the goal). Output:
+    targets_rt_ri_scan.csv in the data folder - one row per
+    (target, adduct) really detected + one row per RI anchor
+    measured on the paraben file(s) of the folder. The bank is
+    NEVER touched."""
+    dossiers = dossier
+    if isinstance(dossiers, str):
+        dossiers = [dossiers]
+    if not dossiers:
+        candidat = (DOSSIER_MZXML
+                    if os.path.isdir(DOSSIER_MZXML)
+                    else os.getcwd())
+        if _fichiers_scan(candidat):
+            dossiers = [candidat]
+        else:
+            dossiers = demander_dossier(candidat)
+            if dossiers is None:
+                print('STOP: no data folder given for the targets '
+                      'scan.')
+                sys.exit(1)
+            if isinstance(dossiers, str):
+                dossiers = [dossiers]
+    for un_dossier in dossiers:
+        _scan_cibles_dossier(un_dossier)
+
+
+def _scan_cibles_dossier(dossier):
+    fichiers = _fichiers_scan(dossier)
+    if not fichiers:
+        print('STOP: no scannable data file (.d / mzXML / mzML) in '
+              '%s -> nothing to scan.' % os.path.abspath(dossier))
+        sys.exit(1)
+    parabens = [f for f in fichiers if est_fichier_paraben(f)]
+    cibles_fichiers = [f for f in fichiers
+                       if not est_fichier_paraben(f)]
+    # RI table: the folder's OWN ri_calibrations.csv first (the
+    # anchors of a PREVIOUS scan are REUSED - they are no longer
+    # lost), then the paraben file(s) measured this run.
+    ri_csv = os.path.join(dossier, "ri_calibrations.csv")
+    ri_table = {}
+    if parabens and os.path.exists(ri_csv):
+        ri_table = charger_ri_table(ri_csv)
+    ancrages = []
+    if parabens:
+        table_pb, _div = extraire_parabens(parabens, ri_table,
+                                           avancement=progression)
+        for cle, entrees in table_pb.items():
+            ri_table.setdefault(cle, []).extend(entrees)
+            ri_table[cle].sort()
+            ancrages.extend((cle[0], cle[1], t, ri)
+                            for t, ri in entrees)
+        # 2026-12-08d: the ASSEMBLED table (folder CSV + anchors
+        # measured this run) is re-sanitized per key - the rows of
+        # an OLD CSV (written before this guard) are neutralized
+        # at every run, without rewriting the file.
+        for cle in list(ri_table):
+            ri_table[cle] = filtrer_ancrages_monotones(ri_table[cle])
+        _scan_persister_ancrages(ri_csv, ancrages)
+    lignes = []
+    for seq, pol, t, ri in sorted(ancrages):
+        nom_pb = next((nom for nom, _m, ri_ref in ETALONS_RI
+                       if abs(ri_ref - ri) < 1e-6), "")
+        lignes.append({
+            "type": "ancre", "dossier": dossier,
+            "fichier": "", "sequence": seq, "polarite": pol,
+            "cible": nom_pb, "adduct": PARABEN_ADDUITS.get(pol, ""),
+            "rt_min": "%.2f" % t, "rt_attendu_min": "",
+            "delta_rt_min": "", "ri": "%.0f" % ri,
+            "cle_ancrage": "%s|%s" % (seq, pol), "note_ri": "",
+            "mz_mesure": "", "error_ppm": "", "intensite_ms": "",
+            "uv_pic_rt_min": "", "uv_hauteur": "",
+            "uv_purete_pct": "", "uv_lambda_max": "",
+            "uv_lambda_max_ref": "",
+        })
+    print()
+    print("=" * 78)
+    print("  TARGETS RT/RI SCAN (read-only) — the bank is NEVER "
+          "touched")
+    print("-" * 78)
+    print("  Data        : %d data file(s) + %d RI standard(s)"
+          % (len(cibles_fichiers), len(parabens)))
+    print("  Targets     : %s" % "; ".join(
+        "%s [M+H]+ %s / [M-H]- %s (RT ~%.2f min)"
+        % (nom, fmt(masse_theorique(m, "[M+H]+")),
+           fmt(masse_theorique(m, "[M-H]-")), rt_att)
+        for nom, m, rt_att, _lam in SCAN_CIBLES))
+    print("  RI anchors  : %d anchor(s) measured this run"
+          % len(ancrages)
+          + (" (+ ri_calibrations.csv of the folder reused)"
+             if os.path.exists(ri_csv) else ""))
+    print("  Output      : %s (in the data folder)" % SCAN_CSV)
+    print("=" * 78)
+    n_detect = 0
+    for i, fpath in enumerate(cibles_fichiers, 1):
+        try:
+            nom_court = os.path.basename(fpath)
+            prefixe = "SCAN %d/%d: %s — " % (i, len(cibles_fichiers),
+                                            nom_court)
+            progression(prefixe + "reading...")
+            info = parse_nom_fichier(fpath)
+            seq = info.get("sequence", nom_court)
+            cibles = []
+            for nom, masse_m, rt_att, _lam in SCAN_CIBLES:
+                for add in SCAN_ADDUITS:
+                    pol = SCAN_POLARITES[add]
+                    cibles.append({
+                        "cle": "%s|%s" % (nom, add), "feature_id": nom,
+                        "name": nom, "inchikey": "", "smiles": "",
+                        "adduct": add, "polarity": pol,
+                        "masse_m": masse_m,
+                        "mz_theo": masse_theorique(masse_m, add),
+                        "row": {},
+                    })
+            traces_uv, offset_uv, cube = reprise_stockage(
+                fpath, charger_uv_fichier, fpath)
+            pics = []
+            fenetre_ms = None
+            if traces_uv:
+                pics = pics_uv_chrom(traces_uv, offset_uv)
+                if pics:
+                    fenetre_ms = [(t - FENETRE_MS_MIN,
+                                   t + FENETRE_MS_MIN)
+                                  for t, _h in pics]
+            # A target of a COMPLEX mixture may have NO UV peak of
+            # its own (buried chrom): its EXPECTED RT window is
+            # ALWAYS scanned too, plus the calibrant zone
+            # (recalibration of old data drifted by 20-30 ppm).
+            if fenetre_ms is None:
+                fenetre_ms = []
+            for _nom, _m, rt_att, _lam in SCAN_CIBLES:
+                fenetre_ms.append((rt_att - FENETRE_MS_MIN,
+                                   rt_att + FENETRE_MS_MIN))
+            fenetre_ms.append((CALIBRANT_RT_DEBUT, CALIBRANT_RT_FIN))
+            res, _, _ = reprise_stockage(
+                fpath, analyser_source, fpath, cibles,
+                fenetre=fenetre_ms, ms1_seul=True,
+                avancement=(lambda ii, tot, p=prefixe: progression(
+                    p + "reading spectra (MS1 only) "
+                    + barre(ii, tot))))
+            trouves = []
+            for nom, masse_m, rt_att, lam_ref in SCAN_CIBLES:
+                for add in SCAN_ADDUITS:
+                    c = next(cc for cc in cibles
+                             if cc["cle"] == "%s|%s" % (nom, add))
+                    r = res[c["cle"]]
+                    if "tr_min" not in r:
+                        continue
+                    tr = r["tr_min"]
+                    pol = c["polarity"]
+                    ri, cle_ri, note_ri = calculer_ri(
+                        tr, pol, seq, ri_table)
+                    t_uv = pic_uv_cible(pics, tr,
+                                        pics[0][0] if pics else None)
+                    h_uv = ""
+                    if t_uv is not None:
+                        for t_pic, h_pic in pics:
+                            if abs(t_pic - t_uv) < 1e-9:
+                                h_uv = "%.0f" % h_pic
+                                break
+                    pct_uv = ""
+                    if traces_uv and t_uv is not None:
+                        rsd = purete_uv(traces_uv, t_uv)
+                        if rsd is not None:
+                            pct_uv = "%.0f" % purete_uv_pct(rsd)
+                    # 2026-12-08e: the DAD cube connection is
+                    # NO LONGER closed here (per target): closing it
+                    # after the FIRST hit made every LATER target of
+                    # the SAME file crash with "Cannot operate on a
+                    # closed database." -> the whole file was
+                    # SKIPPED (pollens carrying Isolated A AND B:
+                    # 100% of the AE3-2 batch). The cube is closed
+                    # ONCE, after the target loops.
+                    lam = _scan_lambda_max(traces_uv, cube,
+                                           offset_uv, t_uv)
+                    lignes.append({
+                        "type": "cible", "dossier": dossier,
+                        "fichier": nom_court, "sequence": seq,
+                        "polarite": pol, "cible": nom, "adduct": add,
+                        "rt_min": "%.2f" % tr,
+                        "rt_attendu_min": "%.2f" % rt_att,
+                        "delta_rt_min": "%.2f" % (tr - rt_att),
+                        "ri": ("%.0f" % ri) if ri is not None else "",
+                        "cle_ancrage": ("|".join(cle_ri)
+                                        if cle_ri else ""),
+                        "note_ri": note_ri or "",
+                        "mz_mesure": fmt(r.get("measured_mz")),
+                        "error_ppm": "%.2f" % r.get("error_ppm", 0.0),
+                        "intensite_ms": "%.0f" % r.get("intensite",
+                                                        0.0),
+                        "uv_pic_rt_min": ("%.2f" % t_uv
+                                          if t_uv is not None
+                                          else ""),
+                        "uv_hauteur": h_uv,
+                        "uv_purete_pct": pct_uv,
+                        "uv_lambda_max": lam,
+                        "uv_lambda_max_ref": lam_ref,
+                    })
+                    n_detect += 1
+                    trouves.append("%s %s: RT %.2f min%s"
+                                   % (nom, add, tr,
+                                      (" RI %.0f" % ri
+                                       if ri is not None else "")))
+            # 2026-12-08e: single close at the END of the file
+            # (all targets measured first), cube guarded so a
+            # crash never leaks the connection.
+            if cube:
+                cube[0].close()
+                cube = None
+            if not trouves:
+                print("%sno target detected" % prefixe)
+            else:
+                print("%s%s" % (prefixe, " | ".join(trouves)))
+        except StockageInjoignable:
+            effacer_progression()
+            print('  ! %s: data storage UNREACHABLE for too long '
+                  '-> file SKIPPED (the scan continues)'
+                  % os.path.basename(fpath))
+            continue
+        except Exception as e:
+            effacer_progression()
+            print('  ! %s: unreadable (%s) -> file SKIPPED'
+                  % (os.path.basename(fpath), e))
+            continue
+    effacer_progression()
+    sortie = os.path.join(dossier, SCAN_CSV)
+    champs = ["type", "dossier", "fichier", "sequence", "polarite",
+              "cible", "adduct", "rt_min", "rt_attendu_min",
+              "delta_rt_min", "ri", "cle_ancrage", "note_ri",
+              "mz_mesure", "error_ppm", "intensite_ms",
+              "uv_pic_rt_min", "uv_hauteur", "uv_purete_pct",
+              "uv_lambda_max", "uv_lambda_max_ref"]
+    with open(sortie, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=champs, delimiter=";")
+        w.writeheader()
+        for l in lignes:
+            w.writerow(l)
+    print()
+    print("=" * 78)
+    print("  SCAN FINISHED — %d target hit(s) + %d RI anchor(s) "
+          "over %d file(s)" % (n_detect, len(ancrages),
+                               len(cibles_fichiers)))
+    print("  Bank untouched — output written: %s"
+          % os.path.abspath(sortie))
+    print("=" * 78)
+    return lignes
+
+
+def _scan_persister_ancrages(ri_csv, ancrages):
+    """[2026-12-08a] The measured RI anchors are NO LONGER LOST:
+    they are APPENDED to ri_calibrations.csv in the data folder
+    (the same file charger_ri_table reads) - a re-scan of the
+    folder reuses them even without its paraben file. Idempotent:
+    an identical (sequence, polarity, rt, RI) anchor is never
+    written twice."""
+    existants = set()
+    anciennes = []
+    if os.path.exists(ri_csv):
+        try:
+            with open(ri_csv, encoding="utf-8-sig") as f:
+                anciennes = [l.rstrip("\r\n")
+                             for l in f if l.strip()]
+        except OSError:
+            anciennes = []
+        for l in anciennes:
+            c = l.split(";")
+            if len(c) >= 4 and not l.lower().startswith("sequence"):
+                existants.add((c[0].strip().lower(),
+                               c[1].strip().upper(),
+                               c[2].strip(), c[3].strip()))
+    nouvelles = []
+    for seq, pol, t, ri in ancrages:
+        cle = (seq.strip().lower(), pol.strip().upper(),
+               "%.2f" % t, "%.0f" % ri)
+        if cle in existants:
+            continue
+        existants.add(cle)
+        nouvelles.append("%s;%s;%.2f;%.0f" % (seq, pol, t, ri))
+    if not nouvelles:
+        return
+    try:
+        with open(ri_csv, "a", encoding="utf-8-sig", newline="") as f:
+            if not anciennes:
+                f.write("sequence;polarity;rt_min;RI\r\n")
+            for l in nouvelles:
+                f.write(l + "\r\n")
+        print("  RI anchors persisted: %d new anchor(s) -> %s"
+              % (len(nouvelles), ri_csv))
+    except OSError as e:
+        print("  ! RI anchors NOT persisted (%s)" % e)
 
 
 def main(dossier=None):
@@ -10066,7 +10494,19 @@ def _finir_session_amendement():
 
 if __name__ == "__main__":
     try:
-        if len(sys.argv) > 2:
+        # 2026-12-09h: the 2026-12-08b LAUNCH MENU is REMOVED
+        # (demande de Stephane): a double-click without argument
+        # runs the NORMAL bank-amendment flow directly; the
+        # targets RT/RI scan lives in its own script,
+        # Anchors_calculation.py (it stays reachable here via
+        # --scan or SCAN_TARGETS_MODE for automated callers).
+        _scan_actif = SCAN_TARGETS_MODE or "--scan" in sys.argv
+        if "--scan" in sys.argv:
+            sys.argv = [a for a in sys.argv if a != "--scan"]
+        if _scan_actif:
+            scan_cibles(sys.argv[1] if len(sys.argv) > 1
+                        else None)
+        elif len(sys.argv) > 2:
             # SEVERAL folders passed to the script ): the bank (master/
             # summary/mgf/registry) stays next to the script,
             # in its fixed folder; the following
